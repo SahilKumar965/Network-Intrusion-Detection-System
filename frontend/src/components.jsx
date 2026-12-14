@@ -53,7 +53,7 @@ export function Layout({ children }) {
       <div className="w-60 shrink-0 border-r border-line bg-sidebar">
       <aside className="sticky top-0 flex h-screen flex-col px-3 py-5">
         <div className="mb-6 flex h-8 items-center gap-2.5 px-2.5">
-          <img src="/favicon.svg" alt="" className="h-5 w-5" />
+          <img src={import.meta.env.BASE_URL + "favicon.svg"} alt="" className="h-5 w-5" />
           <span className="text-[15px] font-semibold text-fg">NIDS Console</span>
         </div>
         <nav className="space-y-0.5">
@@ -72,7 +72,7 @@ export function Layout({ children }) {
         </nav>
         <div className="mt-auto flex items-center gap-2 px-2.5 font-mono text-xs text-fg3">
           <span className={`h-1.5 w-1.5 rounded-full ${ok ? 'bg-positive' : health.loading ? 'bg-fg3' : 'bg-high'}`} />
-          {ok ? 'API online · model loaded' : health.loading ? 'Checking API' : 'API offline'}
+          {import.meta.env.VITE_DEMO ? (ok ? "In-browser model" : health.loading ? "Loading model…" : "Model unavailable") : ok ? "API online · model loaded" : health.loading ? 'Checking API' : 'API offline'}
         </div>
       </aside>
       </div>

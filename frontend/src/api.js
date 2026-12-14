@@ -1,5 +1,6 @@
 // Thin wrapper around fetch: every page gets real API data or a readable error, never placeholder data.
 export async function api(path, options = {}) {
+  if (import.meta.env.VITE_DEMO) return (await import("./demo")).demoApi(path, options)
   let res
   try {
     res = await fetch(path, options)

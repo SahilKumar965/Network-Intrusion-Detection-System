@@ -49,7 +49,8 @@ function UploadForm({ onDone }) {
           {busy ? 'Analysing…' : 'Analyse'}
         </button>
       </form>
-      <p className="mt-3 text-xs text-fg3">CICIDS2017 flow CSV with the 78 feature columns, up to 50 MB</p>
+      <p className="mt-3 text-xs text-fg3">CICIDS2017 flow CSV with the 78 feature columns, {import.meta.env.VITE_DEMO ? "up to 2 MB and 5,000 flows per file. Files stay in this tab. Reload to reset." : "up to 50 MB"}</p>
+      {import.meta.env.VITE_DEMO && <a className="text-sm text-accent underline" download href={import.meta.env.BASE_URL + "sample_flows.csv"}>Download sample CSV</a>}
       {error && <div className="mt-3"><ErrorBox message={error} /></div>}
     </Card>
   )
@@ -79,7 +80,7 @@ function Results({ upload }) {
 
         <Card title="Predictions" className="lg:col-span-2" flush
           actions={
-            <a href={`/api/v1/uploads/${upload.id}/results.csv`}
+            <a download={import.meta.env.VITE_DEMO ? "predictions.csv" : undefined} href={upload.download ?? `/api/v1/uploads/${upload.id}/results.csv`}
               className="inline-flex items-center gap-1.5 text-xs text-fg2 transition-colors duration-150 hover:text-fg">
               <Download size={14} strokeWidth={1.5} />Download CSV
             </a>}>

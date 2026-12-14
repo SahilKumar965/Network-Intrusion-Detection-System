@@ -1,5 +1,16 @@
 # AI-Based Network Intrusion Detection System
 
+**[Open the live demo](https://sahilkumar965.github.io/Network-Intrusion-Detection-System/)**
+
+The GitHub Pages demo runs the trained Random Forest in your browser. Explore 44 sample flows or
+choose **Traffic analysis** to try your own CICIDS2017 CSV (up to 2 MB and 5,000 rows per file).
+Files stay in memory in the current tab. Reloading restores the sample data and clears your results.
+The local setup below uses FastAPI and a database for persistent results.
+
+To rebuild the demo with the Python dependencies installed and the virtual environment activated,
+run `(cd frontend && npm ci)` and then `sh scripts/build_demo.sh` from the repository root.
+Publish the contents of `frontend/dist`, including `.nojekyll`, to the root of the `gh-pages` branch.
+
 A machine learning system that reads recorded network traffic (one row per network flow), labels each flow as
 **benign** or as a specific **attack type**, and shows the results on a web dashboard where you can investigate alerts
 and check how accurate the model really is.

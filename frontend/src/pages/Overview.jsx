@@ -31,7 +31,7 @@ export default function Overview() {
 
   return (
     <>
-      <PageHeader title="Overview" subtitle={`Every flow analysed across ${plural(s.uploads, 'upload')}`} />
+      <PageHeader title="Overview" subtitle={`${import.meta.env.VITE_DEMO ? "Browser demo · Includes 44 sample flows · " : ""}Every flow analysed across ${plural(s.uploads, 'upload')}`} />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat label="Flows analysed" value={fmtInt(s.total_records)} hint={plural(s.uploads, 'upload')} />
